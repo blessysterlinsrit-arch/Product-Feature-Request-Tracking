@@ -1,0 +1,54 @@
+
+<template>
+    <lightning-card title="Cloudnest Feature Requests"
+                    icon-name="standard:feedback">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={featureRequests}>
+                <template for:each={featureRequests} for:item="request">
+                    <div key={request.Id}
+                         class="slds-box slds-m-bottom_small">
+
+                        <h2 class="slds-text-heading_small">
+                            {request.Request_Title__c}
+                        </h2>
+
+                        <p>{request.Description__c}</p>
+
+                        <p>
+                            <strong>Priority:</strong>
+                            {request.Priority__c}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {request.Status__c}
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {request.Category__c}
+                        </p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load feature requests.
+                </p>
+            </template>
+
+            <template if:false={featureRequests}>
+                <template if:false={error}>
+                    <lightning-spinner
+                        alternative-text="Loading">
+                    </lightning-spinner>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
